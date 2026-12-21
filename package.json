@@ -1,0 +1,14 @@
+{
+  "name": "lightmessager-blog",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "npm run build && node --test test.mjs"
+  },
+  "engines": { "node": ">=22" },
+  "devDependencies": {
+    "marked": "17.0.5"
+  }
+}
