@@ -32,8 +32,3 @@
 .essay h1 { font-size:clamp(1.7rem,3.1vw,2.35rem); line-height:1.5 }
 .essay .prose { font-size:clamp(1.14rem,1.6vw,1.31rem); line-height:2; letter-spacing:.02em }
 .essay .prose p { margin:1.65em 0 }
-.project-note :is(h1,.prose) { font-family:Arial,"Liberation Sans",KaiTi,"楷体","Kaiti SC",STKaiti,"LXGW WenKai",serif }
-.project-note .prose { line-height:1.78; font-size:clamp(1.12rem,1.55vw,1.22rem) }
-.project-note .prose p { margin:.95em 0 }
-.project-note .prose h2 { padding-bottom:.28em; border-bottom:1px solid var(--line) }
-.project-note .prose code { font-family:Consolas,Menlo,monospace }

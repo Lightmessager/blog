@@ -11,7 +11,10 @@
     "node": ">=22"
   },
   "devDependencies": {
+    "@fontsource-variable/playpen-sans": "5.3.1",
+    "cn-fontsource-yozai-regular": "1.0.9",
     "lxgw-wenkai-webfont": "1.7.0",
-    "marked": "17.0.5"
+    "marked": "17.0.5",
+    "temml": "0.14.1"
   }
 }

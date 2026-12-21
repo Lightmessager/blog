@@ -38,10 +38,22 @@ summary: 清早，紫藤沿着窗框落下来。
 | category | 英文 | 中文 | 排版 |
 | --- | --- | --- | --- |
 | 随笔 | OpenDyslexic Alta | 霞鹜文楷 | 2 倍行高，段间留白 1.65 em |
-| 论文（非正式） | Times New Roman | 仅英文 | 标题页信息、折叠目录、公式、脚注和适合打印的版式 |
-| 项目笔记 | Arial | 楷体 | 紧凑段距，区分小节和等宽代码 |
+| 论文（非正式） | Times New Roman | 仅英文 | STIX Two Math 公式、折叠目录、脚注和打印版式 |
+| 项目笔记 | Playpen Sans | 悠哉字体 Yozai | 手写正文，代码使用等宽字体 |
 
-论文的二级标题会自动加入目录。日期显示为英文，封面仅用于列表和分享预览。文章内容不自动翻译。Windows 字体按设备本地安装情况使用，缺少时回退到同类衬线体、无衬线体或霞鹜文楷。
+论文的二级标题会自动加入目录。日期显示为英文，封面仅用于列表和分享预览。文章内容不自动翻译。论文正文优先使用设备上的 Times New Roman，缺少时使用相近的衬线体。手写字体和公式字体由本站提供。
+
+### 论文公式
+
+在论文 Markdown 中用一对美元符号标出行内公式，用两对美元符号标出独立公式。可用 `\tag{1}` 设置右侧编号。独立公式前后各留一行空白。
+
+```markdown
+Let $x ∈ D$ and $F = 0$.
+
+$$ E(x, t) = A(x, t) + iP(x, t) \tag{1} $$
+```
+
+构建时由 [Temml](https://temml.org/) 将数学表达式转换为 MathML。正文中的普通文字和代码不使用数学字体。
 
 ## 本地预览
 
@@ -65,4 +77,6 @@ python -m http.server 4187 --bind 127.0.0.1 --directory dist
 
 文章正文、个人介绍和 `assets/art/` 下的插画不包含在上述代码授权内。插画由 AI 辅助生成。
 
-网页字体单独授权。[Ma Shan Zheng](assets/fonts/OFL.txt) 和 [OpenDyslexic Alta](assets/fonts/OpenDyslexic-OFL.txt) 的授权随字体文件提供。OpenDyslexic Alta 来自[原作者的字体仓库](https://github.com/antijingoist/open-dyslexic/tree/master/otf)。[霞鹜文楷](https://github.com/lxgw/LxgwWenKai) 使用 [Webfont 分包](https://github.com/chawyehsu/lxgw-wenkai-webfont)，构建时随常规字重一并复制授权文件。本站不分发 Times New Roman、Arial 或 Windows 楷体文件。
+网页字体单独授权。[Ma Shan Zheng](assets/fonts/OFL.txt) 和 [OpenDyslexic Alta](assets/fonts/OpenDyslexic-OFL.txt) 的授权随字体文件提供。OpenDyslexic Alta 来自[原作者的字体仓库](https://github.com/antijingoist/open-dyslexic/tree/master/otf)。[霞鹜文楷](https://github.com/lxgw/LxgwWenKai) 使用 [Webfont 分包](https://github.com/chawyehsu/lxgw-wenkai-webfont)。
+
+[悠哉字体](https://github.com/lxgw/yozai-font) 使用 cn-fontsource 的分包，保留 [OFL 授权](assets/fonts/Yozai-OFL.txt)。[Playpen Sans](https://github.com/TypeTogether/Playpen-Sans) 使用 Fontsource 提供的可变字体。数学字体来自 [STIX Two Math v2.13b171](https://github.com/stipub/stixfonts/releases/tag/v2.13b171)，附 [OFL 授权](assets/fonts/STIX-OFL.txt)。各项字体和 Temml 的许可文件随构建一并部署。

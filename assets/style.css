@@ -319,16 +319,21 @@ body:has(dialog[open]) { overflow:hidden }
 .paper .prose sup a { padding:0 .12em; text-decoration:none }
 .paper .prose :target { background:var(--tint); outline:4px solid var(--tint); border-radius:2px }
 .paper .prose blockquote { margin-inline:0; padding:.2em 1.3em; border-width:2px; font-style:italic }
-.paper .prose .equation { display:flex; align-items:center; justify-content:space-between; gap:1em; margin:1.55em 0; font-size:1.02em; line-height:1.4 }
-.equation span:first-child { flex:1; text-align:center; padding-left:2em }
+.paper .prose .equation { display:grid; grid-template-columns:minmax(0,1fr); align-items:center; margin:1.55em 0; font-size:1.08em; line-height:1.4 }
+.paper .prose .equation:has(.eq-number) { grid-template-columns:2.1em minmax(0,1fr) 2.1em }
+.equation:has(.eq-number) .formula { grid-column:2 }
+.formula { display:block; overflow-x:auto; padding-block:.25em; text-align:center }
+.formula math.tml-display { width:max-content; margin-inline:auto }
+.eq-number { text-align:right; font-size:.94em; font-variant-numeric:lining-nums }
+.paper .prose math { font-family:STIX2, "Cambria Math", math }
 .paper .prose .citation { padding-left:1.6em; text-indent:-1.6em; font-size:.92em }
 .endnotes { font-size:.9em; padding-left:1.35em }
 .endnotes li { margin-bottom:.85em; padding-left:.25em }
 .backref { white-space:nowrap; font-size:.87em; margin-left:.3em }
 @media(max-width:620px) {
   .filters button { font-size:.87rem; padding-inline:5px }
-  .paper .prose .equation { font-size:.92em; gap:.6em }
-  .equation span:first-child { padding:0 }
+  .paper .prose .equation { font-size:clamp(.95rem,4.55vw,1.2rem) }
+  .paper .prose .equation:has(.eq-number) { grid-template-columns:0 minmax(0,1fr) 1.85em }
   .paper .prose { line-height:1.55 }
   .paper-heading h1 { text-wrap:balance }
   .entry { flex-wrap:wrap; gap:10px }

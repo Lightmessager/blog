@@ -60,7 +60,9 @@ ${path !== undefined ? `<link rel="canonical" href="${BASE + path}">` : '<meta n
 ${path === '' ? '<link rel="preload" as="font" type="font/woff2" href="./assets/fonts/ma-shan-zheng.woff2" crossorigin>' : ''}
 <script>try {if(localStorage.getItem('shiguang:theme')==='night') document.documentElement.dataset.theme='night'}catch{}</script>
 <link rel="stylesheet" href="${root}assets/style.css">
-${format && !en ? '<link rel="stylesheet" href="'+root+'assets/handwriting.css">' : ''}
+${en ? '<link rel="stylesheet" href="'+root+'assets/math.css">' : ''}
+${format === 'essay' ? '<link rel="stylesheet" href="'+root+'assets/handwriting.css">' : ''}
+${format === 'project-note' ? '<link rel="stylesheet" href="'+root+'assets/project-note.css">' : ''}
 <script src="${root}assets/site.js" defer></script>
 </head>
 <body data-root="${root}">

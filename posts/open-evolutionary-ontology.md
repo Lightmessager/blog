@@ -32,9 +32,9 @@ The distinction has a long philosophical history. Aristotle treats potentiality 
 
 A motivating analogy represents actual and non-actual dimensions of existence through the real and imaginary components of a complex number. Just as the imaginary component of a mathematical expression cannot be recovered from its real projection alone, unrealized potential may be omitted by a description restricted to manifested states. Schematically,
 
-<p class="equation"><span>E(x, t) = A(x, t) + iP(x, t)</span>     <span>(1)</span></p>
+$$ E(x, t) = A(x, t) + iP(x, t) \tag{1} $$
 
-Here A represents an index of actual manifestation, P a selected index of unrealized potential, and i symbolically distinguishes the two components. This is not an empirically validated measure. It does not imply that possibility is literally imaginary, that an additional physical dimension has been discovered, or that future realities follow from complex arithmetic. P need not be a probability; a probability assignment would require a separately defined measure and sample space.
+Here $A$ represents an index of actual manifestation, $P$ a selected index of unrealized potential, and $i$ symbolically distinguishes the two components. This is not an empirically validated measure. It does not imply that possibility is literally imaginary, that an additional physical dimension has been discovered, or that future realities follow from complex arithmetic. $P$ need not be a probability; a probability assignment would require a separately defined measure and sample space.
 
 The analogy clarifies that a zero real projection need not imply a zero potential component. A possibility may be non-actual without being indistinguishable from an incoherent or unspecified candidate. Nonetheless, what gives an alternative its ontological status cannot be established by notation alone.
 
@@ -44,27 +44,27 @@ A function can be defined at an argument and return zero. This differs from bein
 
 ## 3. A Generalized Existence Functional
 
-The original formulation describes existence in part through its relation to the future. To clarify this proposal, consider a domain D of admitted entities, processes, states, and structured possibilities. Let H denote the relevant history and C denote conditions under which future developments are evaluated. A generalized existence profile can be written as
+The original formulation describes existence in part through its relation to the future. To clarify this proposal, consider a domain $D$ of admitted entities, processes, states, and structured possibilities. Let $H$ denote the relevant history and $C$ denote conditions under which future developments are evaluated. A generalized existence profile can be written as
 
-<p class="equation"><span>G[x; H, C] = (A[x; H], P[x; C], F[x; H, C])</span>     <span>(2)</span></p>
+$$ G[x; H, C] = (A[x; H], P[x; C], F[x; H, C]) \tag{2} $$
 
-A represents actualized aspects relative to H; P represents structured potential relative to C; and F represents the difference that the presence, availability, or alteration of x may make to future developments. The brackets indicate dependence on conditions and histories rather than only on an instantaneous numerical state. G is a proposed multidimensional profile, not a validated scalar measure of being.
+$A$ represents actualized aspects relative to $H$; $P$ represents structured potential relative to $C$; and $F$ represents the difference that the presence, availability, or alteration of $x$ may make to future developments. The brackets indicate dependence on conditions and histories rather than only on an instantaneous numerical state. $G$ is a proposed multidimensional profile, not a validated scalar measure of being.
 
-Within a particular causal model, F could be operationalized by comparing two counterfactual interventions, one making x available and the other withholding it. For a deterministic model and a selected future observable Q, a simple example is
+Within a particular causal model, $F$ could be operationalized by comparing two counterfactual interventions, one making $x$ available and the other withholding it. For a deterministic model and a selected future observable $Q$, a simple example is
 
-<p class="equation"><span>F = |Q(H_available) − Q(H_withheld)|.</span>     <span>(3)</span></p>
+$$ F = \lvert Q(H_{\text{available}}) − Q(H_{\text{withheld}})\rvert. \tag{3} $$
 
-This expression depends on the causal model, the interventions, and the observable. It may vanish even when x belongs to D. Conversely, a large F does not establish greater intrinsic or moral worth. For cases outside the scope of a causal model, F may be undefined rather than zero. Thus x ∈ D and F = 0 are compatible whenever both expressions are defined: a zero value is not the absence of a domain element.
+This expression depends on the causal model, the interventions, and the observable. It may vanish even when $x$ belongs to $D$. Conversely, a large $F$ does not establish greater intrinsic or moral worth. For cases outside the scope of a causal model, $F$ may be undefined rather than zero. Thus $x ∈ D$ and $F = 0$ are compatible whenever both expressions are defined: a zero value is not the absence of a domain element.
 
-The formalism preserves the motivating insight without equating existence with causal power. A mature account would still need to specify the criteria of membership in D, the construction of admissible conditions C, and invariance properties of each component. Until then, the functional is a conceptual scaffold rather than a physical law.
+The formalism preserves the motivating insight without equating existence with causal power. A mature account would still need to specify the criteria of membership in $D$, the construction of admissible conditions $C$, and invariance properties of each component. Until then, the functional is a conceptual scaffold rather than a physical law.
 
 ## 4. The Irreducibility of Evolutionary History
 
 ### 4.1 Endpoint equivalence is not existence equivalence
 
-Consider two admissible histories h₁ and h₂ that begin from the same state and terminate at the same state. Let πT map a history to its terminal state. Distinct intervening trajectories can satisfy
+Consider two admissible histories $h₁$ and $h₂$ that begin from the same state and terminate at the same state. Let $πT$ map a history to its terminal state. Distinct intervening trajectories can satisfy
 
-<p class="equation"><span>πT(h₁) = πT(h₂), while h₁ ≠ h₂.</span>     <span>(4)</span></p>
+$$ πT(h₁) = πT(h₂),\text{ while }h₁ ≠ h₂. \tag{4} $$
 
 This is a structural property of a many-to-one mapping: equality of endpoints does not imply equality of paths unless further conditions make the map injective. OEO adds a philosophical claim: the differences erased by the map may themselves matter ontologically and ethically.
 

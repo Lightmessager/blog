@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, cpSync, existsSync, rmSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { marked } from 'marked'
+import { paperMarkdown } from './paper-markdown.mjs'
 import { BASE, formats, esc, page, home, archive, projects, about, article, missing } from './templates.mjs'
 
 process.chdir(fileURLToPath(new URL('.', import.meta.url)))
@@ -26,7 +27,8 @@ function parsePost(file) {
   if (!/^[\w-]+\.(jpg|jpeg|png|webp|avif)$/.test(cover) || !existsSync('assets/art/' + cover))
     throw Error(file + ' 封面不存在：' + cover)
   const sections = []
-  const html = marked.parse(match[2].trim()).replace(/<h2>(.*?)<\/h2>/g, (_, heading) => {
+  const parser = format === 'paper' ? paperMarkdown : marked
+  const html = parser.parse(match[2].trim()).replace(/<h2>(.*?)<\/h2>/g, (_, heading) => {
     const id = 'section-' + (sections.length + 1)
     sections.push({id, label: heading.replace(/<[^>]+>/g, '')})
     return `<h2 id="${id}">${heading}</h2>`
@@ -55,6 +57,25 @@ for (const name of ['lxgwwenkai-regular.css','LICENSE','OFL.txt']) cpSync(fontRo
 for (const name of readdirSync(fontRoot+'files')) {
   if (name.startsWith('lxgwwenkai-regular-')) cpSync(fontRoot+'files/'+name, target+'files/'+name)
 }
+const yozai = 'node_modules/cn-fontsource-yozai-regular/'
+const yozaiCss = readFileSync(yozai+'font.css','utf8').replaceAll('@font-face {', '@font-face {font-display:swap;')
+write('assets/fonts/yozai/font.css', yozaiCss)
+for (const name of readdirSync(yozai).filter(f=>f.endsWith('.woff2'))) {
+  cpSync(yozai+name, 'dist/assets/fonts/yozai/'+name)
+}
+const playpen = 'node_modules/@fontsource-variable/playpen-sans/'
+for (const range of ['latin','latin-ext']) {
+  const name = 'playpen-sans-'+range+'-wght-normal.woff2'
+  cpSync(playpen+'files/'+name, 'dist/assets/fonts/'+name)
+}
+cpSync(playpen+'LICENSE', 'dist/assets/fonts/PlaypenSans-OFL.txt')
+const mathStyles = readFileSync('node_modules/temml/dist/Temml-STIX2.css', 'utf8')
+write('assets/math.css', mathStyles.replace(/@font-face\s*\{[^}]*\}/, `@font-face {
+  font-family: STIX2;
+  src: url("./fonts/STIXTwoMath-Regular.woff2") format("woff2");
+  font-display: swap;
+}`))
+cpSync('node_modules/temml/LICENSE', 'dist/assets/fonts/Temml-LICENSE.txt')
 function render(path, info) {
   write(path + 'index.html', page({ path, ...info }))
 }

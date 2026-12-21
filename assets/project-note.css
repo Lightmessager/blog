@@ -1,0 +1,32 @@
+@import url("./fonts/yozai/font.css");
+
+@font-face {
+  font-family:"Playpen Sans";
+  src:url("./fonts/playpen-sans-latin-wght-normal.woff2") format("woff2");
+  font-style:normal;
+  font-weight:100 800;
+  font-display:swap;
+  size-adjust:90%;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-200B,U+20AC,U+2212;
+}
+@font-face {
+  font-family:"Playpen Sans";
+  src:url("./fonts/playpen-sans-latin-ext-wght-normal.woff2") format("woff2");
+  font-weight:100 800;
+  font-display:swap;
+  size-adjust:90%;
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1EFF;
+}
+.project-note :is(h1,.prose) {
+  font-family:"Playpen Sans","Yozai","LXGW WenKai","Kaiti SC",KaiTi,cursive;
+}
+.project-note .prose {
+  font-size:clamp(1.2rem,1.6vw,1.35rem);
+  font-weight:365;
+  line-height:1.8;
+}
+.project-note h1 { letter-spacing:0; line-height:1.38; font-size:clamp(1.75rem,3vw,2.3rem) }
+.project-note :is(h1,h2,h3,strong) { font-weight:600 }
+.project-note .prose p { margin:.95em 0 }
+.project-note .prose h2 { padding-bottom:.28em; border-bottom:1px solid var(--line) }
+.project-note .prose :is(pre,code,kbd,samp) { font-family:Consolas,Menlo,"Liberation Mono",monospace; font-weight:400 }

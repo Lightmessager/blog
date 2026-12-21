@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { BASE } from './templates.mjs'
+import { paperMarkdown } from './paper-markdown.mjs'
 
 const read = path => readFileSync('dist/' + path, 'utf8')
 const posts = JSON.parse(read('search.json'))
@@ -39,9 +40,18 @@ test('Canonical URLs and internal links work under the project subpath', () => {
   }
 })
 test('Every referenced illustration and font is available offline', () => {
-  for (const sheet of ['assets/style.css', 'assets/handwriting.css', 'assets/fonts/wenkai/lxgwwenkai-regular.css']) {
+  for (const sheet of ['assets/style.css', 'assets/handwriting.css', 'assets/fonts/wenkai/lxgwwenkai-regular.css',
+    'assets/project-note.css', 'assets/fonts/yozai/font.css', 'assets/math.css']) {
     for (const [, url] of read(sheet).matchAll(/url\(['"]([^'"]+)['"]\)/g)) checkUrl(url, sheet)
   }
+  assert.ok(read('assets/math.css').includes('STIXTwoMath-Regular.woff2'))
+})
+test('Paper notation renders as MathML and code stays literal', () => {
+  const html = paperMarkdown.parse('Let $x ∈ D$.\n\n$$ Q(H_{\\text{available}}) \\tag{3} $$\n\n`$x$`')
+  assert.match(html, /<math>.*<mo>∈<\/mo>/)
+  assert.match(html, /<math display="block".*<msub>/)
+  assert.ok(html.includes('<span class="eq-number">(3)</span>'))
+  assert.ok(html.includes('<code>$x$</code>'))
 })
 test('English papers have working section and footnote anchors', () => {
   for (const post of posts.filter(p=>p.category === '论文（非正式）')) {
