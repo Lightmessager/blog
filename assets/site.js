@@ -2,9 +2,10 @@ const $ = selector => document.querySelector(selector)
 const root = document.body.dataset.root
 const themeButton = $('#theme')
 const html = document.documentElement
+const en = html.lang === 'en'
 function setTheme(night) {
   html.dataset.theme = night ? 'night' : 'day'
-  themeButton.title = night ? '切换日间模式' : '切换夜间模式'
+  themeButton.title = en ? (night ? 'Light mode' : 'Dark mode') : (night ? '切换日间模式' : '切换夜间模式')
   themeButton.setAttribute('aria-label', themeButton.title)
   $('meta[name="theme-color"]').content = night ? '#121024' : '#faf9fe'
 }
@@ -44,6 +45,9 @@ function filter() {
     card.hidden = !!active.dataset.tag && active.dataset.tag !== card.dataset.category
   }
   for (const year of document.querySelectorAll('.year')) year.hidden = !year.querySelector('.entry:not([hidden])')
+  const empty = $('.empty')
+  empty.hidden = Boolean($('[data-category]:not([hidden])'))
+  empty.textContent = empty.hidden ? '' : (active.dataset.tag ? '暂时还没有发布' + active.dataset.tag + '。' : '暂时还没有发布文章。')
 }
 for (const b of filters) b.onclick = () => {
   const url = new URL(location.href)
@@ -68,13 +72,14 @@ function search() {
   if (!index) return
   const terms = input.value.toLowerCase().trim().split(/\s+/)
   const matches = index.filter(p => terms.every(t => p.key.includes(t)))
-  if (!matches.length) return message('没有找到相关文章，试试别的关键词。')
+  if (!matches.length) return message(en ? 'No matching posts.' : '没有找到相关文章，试试别的关键词。')
   results.replaceChildren(...matches.map(p => {
     const link = document.createElement('a')
     link.href = root + p.path
     link.textContent = p.title
     const sub = document.createElement('small')
-    sub.textContent = p.category + ' · ' + p.date
+    const category = en ? ({'论文（非正式）':'Informal paper','随笔':'Essay','项目笔记':'Project notes'})[p.category] : p.category
+    sub.textContent = category + ' · ' + p.date
     link.append(sub)
     return link
   }))
@@ -87,14 +92,14 @@ async function openSearch() {
   input.focus()
   input.select()
   if (!index) {
-    message('正在读取文章…')
+    message(en ? 'Loading…' : '正在读取文章…')
     try {
       const response = await fetch(root + 'search.json')
       if (!response.ok) throw Error('Index not found')
       const data = await response.json()
       index = data.map(p => ({...p, key:[p.title, p.category, p.date, p.text].join(' ').toLowerCase()}))
     } catch {
-      message('暂时无法读取文章，请检查网络后重新打开搜索。')
+      message(en ? 'Search unavailable. Please try again.' : '暂时无法读取文章，请检查网络后重新打开搜索。')
       return
     }
   }
@@ -148,8 +153,8 @@ if (share) {
     const url = location.href.split('#')[0]
     try {
       await navigator.clipboard.writeText(url)
-      share.querySelector('span').textContent = '链接已复制'
-      setTimeout(() => { share.querySelector('span').textContent = '复制链接' }, 2200)
-    } catch { window.prompt('复制文章链接', url) }
+      share.querySelector('span').textContent = en ? 'Link copied' : '链接已复制'
+      setTimeout(() => { share.querySelector('span').textContent = en ? 'Copy link' : '复制链接' }, 2200)
+    } catch { window.prompt(en ? 'Copy article link' : '复制文章链接', url) }
   }
 }

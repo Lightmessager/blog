@@ -6,9 +6,12 @@ import { BASE } from './templates.mjs'
 const read = path => readFileSync('dist/' + path, 'utf8')
 const posts = JSON.parse(read('search.json'))
 const pages = ['', 'about/', 'archive/', 'projects/', ...posts.map(p => p.path)]
-const sources = readdirSync('posts').filter(f => f.endsWith('.md'))
-test('Every Markdown post is listed, searchable and linked in RSS', () => {
+const sources = readdirSync('posts').filter(f => f.endsWith('.md')).filter(file =>
+  !/^(sample|draft):\s*true\s*$/m.test(readFileSync('posts/'+file, 'utf8').split(/\r?\n---\r?\n/)[0]))
+test('Only published posts are listed, searchable and linked in RSS', () => {
   assert.equal(posts.length, sources.length)
+  assert.equal((read('feed.xml').match(/<item>/g) || []).length, sources.length)
+  assert.equal((read('index.html').match(/<article /g) || []).length, sources.length)
   for (const p of posts) {
     assert.ok(sources.includes(p.path.split('/')[1] + '.md'))
     assert.ok(p.text.length > 0)
@@ -36,7 +39,14 @@ test('Canonical URLs and internal links work under the project subpath', () => {
   }
 })
 test('Every referenced illustration and font is available offline', () => {
-  for (const [, url] of read('assets/style.css').matchAll(/url\("([^"]+)"\)/g)) {
-    checkUrl(url, 'assets/style.css')
+  for (const sheet of ['assets/style.css', 'assets/handwriting.css', 'assets/fonts/wenkai/lxgwwenkai-regular.css']) {
+    for (const [, url] of read(sheet).matchAll(/url\(['"]([^'"]+)['"]\)/g)) checkUrl(url, sheet)
+  }
+})
+test('English papers have working section and footnote anchors', () => {
+  for (const post of posts.filter(p=>p.category === '论文（非正式）')) {
+    const html = read(post.path+'index.html')
+    assert.ok(html.includes('<html lang="en">'))
+    for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(html.includes('id="' + id + '"'), id)
   }
 })

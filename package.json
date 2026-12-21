@@ -7,8 +7,11 @@
     "build": "node build.mjs",
     "test": "npm run build && node --test test.mjs"
   },
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "devDependencies": {
+    "lxgw-wenkai-webfont": "1.7.0",
     "marked": "17.0.5"
   }
 }

@@ -169,7 +169,22 @@ footer .icon { width:1.1em }
 .prose blockquote { margin:1.5em 0; padding:1px 1.2em; color:var(--secondary); background:var(--tint); border-left:4px solid var(--accent) }
 .prose table { display:block; overflow:auto; border-spacing:0 }
 .prose th,.prose td { padding:.4em .9em; border-bottom:1px solid var(--line) }
-.note { margin-top:40px; color:var(--subtle); font-size:.875rem }
+.empty { padding:50px 10px; border-top:1px solid var(--line); text-align:center; color:var(--secondary) }
+.byline { display:block; color:var(--secondary); font-size:.98rem; margin-top:15px }
+.grid:has(> .card:only-child) { grid-template-columns:1fr }
+.paper [lang="en"], .reading.paper, .entry .paper { font-family:"Times New Roman", Times, "Liberation Serif", "Nimbus Roman", "Noto Serif", serif }
+.card.paper h3 { letter-spacing:-.012em; line-height:1.15; font-size:1.6rem }
+.card.paper p { font-size:1.12rem; line-height:1.45; font-style:italic }
+@media(min-width:830px) {
+  .card:only-child a { display:grid; grid-template-columns:44% 1fr; align-items:stretch }
+  .card:only-child .cover { aspect-ratio:auto; min-height:244px; position:relative }
+  .card:only-child img { position:absolute; inset:0 }
+  .card:only-child .card-copy { padding:clamp(26px,2.65vw,46px); align-self:center }
+  .card:only-child .meta > :last-child { display:flex }
+  .card.paper:only-child h3 { font-size:clamp(1.85rem,2.45vw,2.45rem); margin:20px 0 8px }
+  .card.paper:only-child p { font-size:clamp(1.12rem,1.42vw,1.36rem) }
+  .card.paper:only-child .byline { font-size:1.1rem }
+}
 .post-tools { margin:36px 0; color:var(--accent) }
 .post-tools button { padding:8px 15px; background:var(--tint); border-radius:12px }
 .adjacent { display:grid; grid-template-columns:repeat(2,1fr); gap: 24px; border-top:1px solid var(--line); padding:25px 0 }
@@ -280,4 +295,54 @@ body:has(dialog[open]) { overflow:hidden }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { animation:none!important; transition:none!important }
   .petals { display:none }
+}
+
+/* Long-form English manuscripts */
+.reading.paper { max-width:740px; padding-top:clamp(40px,5vw,82px); color:var(--text) }
+.paper-heading { text-align:center; margin-bottom:28px }
+.paper-type { text-transform:uppercase; font-size:.82rem; font-weight:bold; color:var(--accent); letter-spacing:.18em }
+.paper-heading h1 { font-size:clamp(2.05rem,3.8vw,3.12rem); margin:18px 0 10px; line-height:1.12; letter-spacing:-.025em }
+.subtitle { font-size:clamp(1.23rem,2vw,1.62rem); font-style:italic; color:var(--secondary); line-height:1.25; text-wrap:balance }
+.paper-heading .author { margin:24px 0 2px; font-size:1.23rem }
+.paper-heading time { color:var(--secondary); font-size:1.05rem }
+.contents { margin:28px 0; border-block:1px solid var(--line); font-size:1.08rem }
+.contents summary { padding:12px 0; color:var(--accent); cursor:pointer; font-weight:600 }
+.contents nav { display:grid; gap:5px; padding:4px 0 20px 18px }
+.paper .prose { font-size:clamp(1.125rem,1.5vw,1.25rem); line-height:1.64; color:var(--text) }
+.paper .prose p { margin:.84em 0 }
+.paper .prose .abstract, .paper .prose .keywords { font-size:.96em }
+.paper .prose .keywords { color:var(--secondary) }
+.paper .prose h2 { margin:1.65em 0 .55em; line-height:1.2; color:var(--headline) }
+.paper .prose h3 { margin:1.3em 0 .45em; line-height:1.3 }
+.paper .prose h2, .paper .prose li, .paper .prose sup { scroll-margin-top:2rem }
+.paper .prose sup { line-height:0; font-size:.74em }
+.paper .prose sup a { padding:0 .12em; text-decoration:none }
+.paper .prose :target { background:var(--tint); outline:4px solid var(--tint); border-radius:2px }
+.paper .prose blockquote { margin-inline:0; padding:.2em 1.3em; border-width:2px; font-style:italic }
+.paper .prose .equation { display:flex; align-items:center; justify-content:space-between; gap:1em; margin:1.55em 0; font-size:1.02em; line-height:1.4 }
+.equation span:first-child { flex:1; text-align:center; padding-left:2em }
+.paper .prose .citation { padding-left:1.6em; text-indent:-1.6em; font-size:.92em }
+.endnotes { font-size:.9em; padding-left:1.35em }
+.endnotes li { margin-bottom:.85em; padding-left:.25em }
+.backref { white-space:nowrap; font-size:.87em; margin-left:.3em }
+@media(max-width:620px) {
+  .filters button { font-size:.87rem; padding-inline:5px }
+  .paper .prose .equation { font-size:.92em; gap:.6em }
+  .equation span:first-child { padding:0 }
+  .paper .prose { line-height:1.55 }
+  .paper-heading h1 { text-wrap:balance }
+  .entry { flex-wrap:wrap; gap:10px }
+  .entry .paper { min-width:120px; font-size:1.06rem }
+}
+@media(max-width:370px) {
+  .filters { display:grid; grid-template-columns:1fr 1fr; gap:4px }
+}
+@media print {
+  header,footer,.progress,.post-tools,.adjacent,.contents,.backref,.petals { display:none }
+  :root, :root[data-theme] { --paper:white; --text:black; --headline:black; --accent:black; --secondary:black }
+  .reading.paper { width:100%; max-width:none; padding:0 }
+  .paper .prose { font-size:12pt; line-height:1.45 }
+  h2,h3 { break-after:avoid }
+  .equation,blockquote,.citation { break-inside:avoid }
+  p { widows:3; orphans:3 }
 }

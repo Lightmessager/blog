@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, cpSync, existsSync, rmSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { marked } from 'marked'
-import { BASE, esc, page, home, archive, projects, about, article, missing } from './templates.mjs'
+import { BASE, formats, esc, page, home, archive, projects, about, article, missing } from './templates.mjs'
 
 process.chdir(fileURLToPath(new URL('.', import.meta.url)))
 
@@ -17,19 +17,27 @@ function parsePost(file) {
     if (at <= 0) throw Error(file + ' 无法读取 ' + row)
     return [row.slice(0, at).trim(), row.slice(at + 1).trim()]
   }))
-  const { title, date, category, summary, cover = 'desk.webp', sample } = meta
+  if (meta.sample === 'true' || meta.draft === 'true') return null
+  const { title, date, category, summary, cover = 'desk.webp', author = '', subtitle = '' } = meta
+  const format = formats.get(category)
+  if (!format) throw Error(file + ' 分类请使用随笔、论文（非正式）或项目笔记')
   if (!title || !category || !summary || !/^\d{4}-\d\d-\d\d$/.test(date) ||
       new Date(date).toISOString().slice(0, 10) !== date) throw Error(file + ' 信息不完整或日期格式错误')
   if (!/^[\w-]+\.(jpg|jpeg|png|webp|avif)$/.test(cover) || !existsSync('assets/art/' + cover))
     throw Error(file + ' 封面不存在：' + cover)
-  const html = marked.parse(match[2].trim())
-  const text = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
-  const minutes = Math.max(1, Math.ceil(text.length / 350))
-  return { title, date, category, summary, cover, sample: sample === 'true', slug,
+  const sections = []
+  const html = marked.parse(match[2].trim()).replace(/<h2>(.*?)<\/h2>/g, (_, heading) => {
+    const id = 'section-' + (sections.length + 1)
+    sections.push({id, label: heading.replace(/<[^>]+>/g, '')})
+    return `<h2 id="${id}">${heading}</h2>`
+  })
+  const text = [author, subtitle, html.replace(/<[^>]+>/g, ' ')].join(' ').replace(/\s+/g, ' ').trim()
+  const minutes = Math.max(1, Math.ceil(format === 'paper' ? text.split(/\s+/).length / 220 : text.length / 350))
+  return { title, date, category, summary, cover, format, author, subtitle, sections, slug,
     path: 'posts/' + slug + '/', html, text, minutes, order: Number(meta.order || 0) }
 }
 
-const posts = readdirSync('posts').filter(f => f.endsWith('.md')).map(parsePost)
+const posts = readdirSync('posts').filter(f => f.endsWith('.md')).map(parsePost).filter(Boolean)
   .sort((a, b) => b.date.localeCompare(a.date) || b.order - a.order || a.slug.localeCompare(b.slug))
 
 // Rebuild only this checkout's generated output, so unpublished articles disappear.
@@ -39,6 +47,14 @@ function write(name, contents) {
   writeFileSync('dist/' + name, contents)
 }
 cpSync('assets', 'dist/assets', { recursive: true })
+// Keep the webfont's Unicode ranges. A browser only requests the subsets it needs.
+const fontRoot = 'node_modules/lxgw-wenkai-webfont/'
+const target = 'dist/assets/fonts/wenkai/'
+mkdirSync(target+'files', {recursive:true})
+for (const name of ['lxgwwenkai-regular.css','LICENSE','OFL.txt']) cpSync(fontRoot+name, target+name)
+for (const name of readdirSync(fontRoot+'files')) {
+  if (name.startsWith('lxgwwenkai-regular-')) cpSync(fontRoot+'files/'+name, target+'files/'+name)
+}
 function render(path, info) {
   write(path + 'index.html', page({ path, ...info }))
 }

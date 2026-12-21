@@ -1,6 +1,7 @@
 export const BASE = 'https://lightmessager.github.io/blog/'
 const github = 'https://github.com/Lightmessager'
 const blog = '拾光手记'
+export const formats = new Map([['随笔','essay'], ['论文（非正式）','paper'], ['项目笔记','project-note']])
 const description = '写代码，读分子，记录生活里的微光。'
 export const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;')
   .replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
@@ -22,24 +23,27 @@ function icon(id) {
   return `<svg aria-hidden="true" class="icon i-${id}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">${icons[id]}</svg>`
 }
 const sections = [['', '首页'], ['archive/', '归档'], ['projects/', '项目'], ['about/', '关于']]
-function nav(root, active) {
+function nav(root, active, en) {
+  const links = en ? [['', 'Home'], ['archive/', 'Archive'], ['projects/', 'Projects'], ['about/', 'About']] : sections
   return `<header><div class="wrap bar">
     <a class="brand" href="${root}"><img src="${root}assets/flower.svg" width="40" height="40" alt="">Lightmessager</a>
-    <nav id="nav" aria-label="主导航">${sections.map(([path, name]) =>
+    <nav id="nav" aria-label="${en ? 'Navigation' : '主导航'}">${links.map(([path, name]) =>
       `<a href="${root + path}" ${active === path ? 'aria-current="page"' : ''}>${name}</a>`).join('')}</nav>
     <div class="actions">
-      <button id="search" aria-label="搜索文章" title="搜索文章 ( / )" aria-haspopup="dialog">${icon('search')}</button>
-      <button id="theme" aria-label="切换夜间模式">${icon('moon')}${icon('sun')}</button>
-      <a class="git" href="${github}" target="_blank" rel="noopener" aria-label="GitHub 主页" title="GitHub">${icon('github')}</a>
-      <button id="menu" aria-label="导航菜单" aria-controls="nav" aria-expanded="false">${icon('menu')}${icon('close')}</button>
+      <button id="search" aria-label="${en?'Search':'搜索文章'}" title="${en?'Search':'搜索文章'} ( / )" aria-haspopup="dialog">${icon('search')}</button>
+      <button id="theme" aria-label="${en?'Dark mode':'切换夜间模式'}">${icon('moon')}${icon('sun')}</button>
+      <a class="git" href="${github}" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">${icon('github')}</a>
+      <button id="menu" aria-label="${en?'Menu':'导航菜单'}" aria-controls="nav" aria-expanded="false">${icon('menu')}${icon('close')}</button>
     </div></div></header>`
 }
 
-export function page({path, title, intro = description, content, cover = 'wisteria.webp', type = 'website'}) {
+export function page({path, title, intro = description, content, cover = 'wisteria.webp', type = 'website', format}) {
+  const en = format === 'paper'
+  const prompt = en ? 'Search posts' : '搜索标题、分类或正文'
   const root = path === undefined ? BASE : '../'.repeat(path.split('/').length - 1) || './'
-  const name = esc(title ? title + ' · ' + blog : blog + ' · Lightmessager')
+  const name = esc(en ? title + ' · Lightmessager' : title ? title + ' · ' + blog : blog + ' · Lightmessager')
   return `<!doctype html>
-<html lang="zh-CN">
+<html lang="${en?'en':'zh-CN'}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -56,24 +60,25 @@ ${path !== undefined ? `<link rel="canonical" href="${BASE + path}">` : '<meta n
 ${path === '' ? '<link rel="preload" as="font" type="font/woff2" href="./assets/fonts/ma-shan-zheng.woff2" crossorigin>' : ''}
 <script>try {if(localStorage.getItem('shiguang:theme')==='night') document.documentElement.dataset.theme='night'}catch{}</script>
 <link rel="stylesheet" href="${root}assets/style.css">
+${format && !en ? '<link rel="stylesheet" href="'+root+'assets/handwriting.css">' : ''}
 <script src="${root}assets/site.js" defer></script>
 </head>
 <body data-root="${root}">
-<a class="skip" href="#main">跳到正文</a>
-${nav(root, path)}
+<a class="skip" href="#main">${en?'Skip to content':'跳到正文'}</a>
+${nav(root, path, en)}
 <main id="main">${content}</main>
 <footer class="wrap"><span>© 2026 Lightmessager</span><div>
-<a href="${root}feed.xml">${icon('rss')} RSS</a><a href="${github}/blog">博客源码</a></div></footer>
-<dialog id="finder" aria-label="搜索文章">
-  <div class="query">${icon('search')}<input type="search" id="keywords" placeholder="搜索标题、分类或正文" autocomplete="off" aria-label="搜索标题、分类或正文" autofocus>
-  <button aria-label="关闭搜索" id="dismiss">${icon('close')}</button></div>
+<a href="${root}feed.xml">${icon('rss')} RSS</a><a href="${github}/blog">${en?'Source':'博客源码'}</a></div></footer>
+<dialog id="finder" aria-label="${prompt}">
+  <div class="query">${icon('search')}<input type="search" id="keywords" placeholder="${prompt}" autocomplete="off" aria-label="${prompt}" autofocus>
+  <button aria-label="${en?'Close':'关闭搜索'}" id="dismiss">${icon('close')}</button></div>
   <div class="results" aria-live="polite"></div>
 </dialog>
 </body></html>`
 }
 
-function filters(posts) {
-  const categories = [...new Set(posts.map(p => p.category))]
+function filters() {
+  const categories = [...formats.keys()]
   return `<div class="filters" role="group" aria-label="文章分类"><button data-tag="" aria-pressed="true">全部</button>${
     categories.map(c => `<button data-tag="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join('')}</div>`
 }
@@ -93,10 +98,11 @@ const plane = `<svg class="plane" viewBox="0 0 164 88" aria-hidden="true">
 </svg>`
 
 export function home(posts) {
-  const cards = posts.map((p,i) => `<article class="card" data-category="${esc(p.category)}">
+  const cards = posts.map((p,i) => `<article class="card ${p.format}" data-category="${esc(p.category)}">
     <a href="./${p.path}">
       <div class="cover"><img ${i>2 ? 'loading="lazy"' : ''} src="./assets/art/${p.cover}" width="680" height="375" alt=""></div>
-      <div class="card-copy">${meta(p)}<h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p></div>
+      <div class="card-copy">${meta(p)}<div ${p.format==='paper'?'lang="en"':''}><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p>
+      ${p.author ? '<span class="byline">'+esc(p.author)+'</span>' : ''}</div></div>
     </a></article>`).join('')
   return { content: `
   <section class="hero" aria-labelledby="title">
@@ -107,31 +113,45 @@ export function home(posts) {
     </div></div>
   </section>
   <section class="wrap latest" id="articles" aria-labelledby="latest">
-    <div class="section-row"><h2 id="latest">${icon('feather')}最新文章</h2>${filters(posts)}</div>
+    <div class="section-row"><h2 id="latest">${icon('feather')}最新文章</h2>${filters()}</div>
     <div class="grid">${cards}</div>
+    <p class="empty" role="status" hidden></p>
   </section>` }
 }
 export function archive(posts) {
   const groups = Map.groupBy(posts, p => p.date.slice(0,4))
   return {title:'文章归档', content: `<section class="subpage wrap">
-    <div class="section-row"><h1>文章归档</h1>${filters(posts)}</div>
+    <div class="section-row"><h1>文章归档</h1>${filters()}</div>
+    <p class="empty" role="status" hidden></p>
     ${[...groups].map(([year, list]) => `<section class="year"><h2>${year}</h2>
       ${list.map(p => `<a class="entry" data-category="${esc(p.category)}" href="../${p.path}">
       <time datetime="${p.date}">${p.date.slice(5).replace('-','.')}</time>
-      <strong>${esc(p.title)}</strong><span class="tag">${esc(p.category)}</span></a>`).join('')}</section>`).join('')}
+      <strong class="${p.format}">${esc(p.title)}</strong><span class="tag">${esc(p.category)}</span></a>`).join('')}</section>`).join('')}
     </section>` }
 }
 export function article(p, older, newer) {
+  const en = p.format === 'paper'
+  const date = new Date(p.date).toLocaleDateString('en-GB', {timeZone:'UTC', day:'numeric', month:'long', year:'numeric'})
+  const contents = en && p.sections.length > 1 ? `<details class="contents">
+    <summary>Contents</summary>
+    <nav aria-label="Contents">${p.sections.map(s=>`<a href="#${s.id}">${s.label}</a>`).join('')}</nav>
+  </details>` : ''
+  const heading = en ? `<div class="paper-heading">
+    <div class="paper-type">Informal paper</div>
+    <h1>${esc(p.title)}</h1>
+    ${p.subtitle ? '<p class="subtitle">'+esc(p.subtitle)+'</p>' : ''}
+    ${p.author ? '<p class="author">'+esc(p.author)+'</p>' : ''}
+    <time datetime="${p.date}">${date}</time>
+  </div>${contents}` : `${meta(p)}<h1>${esc(p.title)}</h1>
+    <img class="feature" src="../../assets/art/${p.cover}" alt="">`
   const more = (post, label) => post ? `<a href="../../${post.path}"><small>${label}</small>${esc(post.title)}</a>` : ''
-  return { title:p.title, intro:p.summary, cover:p.cover, type:'article', content: `
+  return { title:p.title, intro:p.summary, cover:p.cover, format:p.format, type:'article', content: `
     <div class="progress" aria-hidden="true"></div>
-    <article class="subpage reading wrap">
-      ${meta(p)}<h1>${esc(p.title)}</h1>
-      <img class="feature" src="../../assets/art/${p.cover}" alt="">
+    <article class="subpage reading wrap ${p.format}">
+      ${heading}
       <div class="prose">${p.html}</div>
-      ${p.sample ? '<p class="note">开篇示例 · 本文由 AI 辅助创作。</p>' : ''}
-      <div class="post-tools"><a href="../../archive/">文章归档</a><button id="share">${icon('copy')}<span aria-live="polite">复制链接</span></button></div>
-      <nav class="adjacent" aria-label="继续阅读">${more(older, '下一篇')}${more(newer, '上一篇')}</nav>
+      <div class="post-tools"><a href="../../archive/">${en?'Archive':'文章归档'}</a><button id="share">${icon('copy')}<span aria-live="polite">${en?'Copy link':'复制链接'}</span></button></div>
+      ${older || newer ? `<nav class="adjacent" aria-label="${en?'Keep reading':'继续阅读'}">${more(older, en?'Older':'下一篇')}${more(newer, en?'Newer':'上一篇')}</nav>` : ''}
     </article>` }
 }
 export function projects() {

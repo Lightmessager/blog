@@ -3,3 +3,5 @@ dist/
 .preview/
 .DS_Store
 Thumbs.db
+*.docx
+*.doc
